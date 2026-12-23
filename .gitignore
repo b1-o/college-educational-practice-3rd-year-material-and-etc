@@ -1,0 +1,12 @@
+# Настройки редактора
+.vscode/
+.idea/
+
+# Зависимости и секреты
+node_modules/
+.env
+
+# Служебные файлы систем
+.DS_Store
+Thumbs.db
+~$*.docx

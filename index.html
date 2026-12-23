@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Матвей Какоткин — портфолио</title>
+  <meta name="description" content="Портфолио Матвея Какоткина: четырнадцать работ учебной практики, которые запускаются прямо на странице, и три хакатона.">
+  <meta property="og:title" content="Матвей Какоткин — портфолио">
+  <meta property="og:description" content="Четырнадцать работ учебной практики и три хакатона.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Тема выбирается до отрисовки, чтобы страница не мигала
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("portfolio-theme"); } catch (error) { saved = null; }
+      var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+    })();
+  </script>
+  <script src="js/works.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#works">К работам</a>
+
+  <header class="header wrap">
+    <a class="header__name" href="#top">
+      <img src="images/favicon.svg" width="28" height="28" alt="">
+      Портфолио
+    </a>
+    <nav class="header__nav" aria-label="Основное меню">
+      <a href="#works">Работы</a>
+      <a href="#hackathons">Хакатоны</a>
+      <a href="#skills">Навыки</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="button button--line header__theme" id="theme" type="button">Тёмная тема</button>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="hero__text">
+        <h1 class="hero__name" id="name">Матвей Какоткин</h1>
+        <p class="hero__lead">Студент 3 курса Инновационного технического колледжа в&nbsp;Алматы, специальность «Системы информационной безопасности».</p>
+        <p class="hero__hint">Каждый столбец — одна работа учебной практики, высота — количество строк кода. Выберите столбец, и работа появится ниже.</p>
+        <ul class="legend" aria-label="Цвета языков">
+          <li class="legend__item legend__item--html">HTML</li>
+          <li class="legend__item legend__item--css">CSS</li>
+          <li class="legend__item legend__item--js">JavaScript</li>
+        </ul>
+      </div>
+      <div class="chart" id="chart" role="tablist" aria-label="Работы учебной практики"></div>
+    </section>
+
+    <section class="works wrap" id="works" aria-label="Выбранная работа">
+      <noscript>
+        <p>Для запуска работ на странице нужен JavaScript. Все проекты лежат в папке
+          <a href="https://github.com/b1-o/college-educational-practice-3rd-year-material-and-etc/tree/main/practice">practice</a>.</p>
+      </noscript>
+      <div class="stand" id="stand" role="tabpanel" aria-labelledby="tab-6" tabindex="-1">
+        <div class="stand__info">
+          <p class="stand__number">Работа <span id="workNumber"></span> из 14</p>
+          <h2 class="stand__title" id="workTitle"></h2>
+          <p class="stand__text" id="workText"></p>
+          <dl class="lines" id="workLines"></dl>
+          <div class="stand__links">
+            <a class="button" id="workOpen" href="#">Открыть отдельно</a>
+            <a class="link" id="workCode" href="#">Код на GitHub</a>
+            <a class="link" id="workReport" href="#">Отчёт, .docx</a>
+          </div>
+        </div>
+        <div class="stand__view">
+          <div class="sizes" role="group" aria-label="Ширина экрана">
+            <button class="sizes__button" type="button" data-width="390" aria-pressed="false">Телефон</button>
+            <button class="sizes__button" type="button" data-width="768" aria-pressed="false">Планшет</button>
+            <button class="sizes__button" type="button" data-width="1280" aria-pressed="true">Компьютер</button>
+            <span class="sizes__value" id="sizeValue"></span>
+          </div>
+          <div class="screen" id="screen"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hackathons" id="hackathons">
+      <div class="wrap">
+        <h2 class="section__title">Хакатоны</h2>
+        <div class="hackathons__list">
+          <article class="project">
+            <img class="project__image" src="images/hackathons/startify.webp" width="1080" height="675" loading="lazy" alt="Главный экран Startify Sprint: меню слева и карточка с ракетой «Не просто идея. Твой первый стартап»">
+            <p class="project__date">Symbat Hackathon, ноябрь 2026. Командный проект</p>
+            <h3 class="project__title">Startify Sprint</h3>
+            <p class="project__text">Семидневный спринт для школьных команд: от идеи до опубликованного стартапа. У команды, координатора школы и организатора свои кабинеты, интерфейс на русском и английском. React, Express и SQLite.</p>
+            <div class="langs" role="img" aria-label="JavaScript 84 %, CSS 16 %">
+              <span class="langs__part langs__part--js" style="flex-grow: 83.7"></span>
+              <span class="langs__part langs__part--css" style="flex-grow: 15.9"></span>
+            </div>
+            <p class="langs__text">JavaScript 84&nbsp;%, CSS 16&nbsp;%</p>
+            <a class="link" href="https://github.com/b1-o/Symbat-hackaton-team-Undefined-repo">Код Startify Sprint</a>
+          </article>
+
+          <article class="project">
+            <img class="project__image" src="images/hackathons/jana.webp" width="1080" height="675" loading="lazy" alt="Таблица Jana Address: исходные строки адресов и найденные в них город, район, улица и дом">
+            <p class="project__date">PostTech Hackathon, октябрь 2026</p>
+            <h3 class="project__title">Jana Address</h3>
+            <p class="project__text">Сервис для почты: берёт адрес, набранный как попало, и раскладывает его на город, район, улицу, дом и квартиру. Понимает русский, казахский и английский, работает без внешних сервисов. FastAPI, 168&nbsp;автотестов.</p>
+            <div class="langs" role="img" aria-label="Python 82 %, HTML 17 %, остальное 1 %">
+              <span class="langs__part langs__part--py" style="flex-grow: 82.1"></span>
+              <span class="langs__part langs__part--html" style="flex-grow: 16.9"></span>
+              <span class="langs__part" style="flex-grow: 1"></span>
+            </div>
+            <p class="langs__text">Python 82&nbsp;%, HTML 17&nbsp;%, остальное 1&nbsp;%</p>
+            <a class="link" href="https://github.com/b1-o/Jana-Adress">Код Jana Address</a>
+          </article>
+
+          <article class="project project--wide">
+            <img class="project__image" src="images/hackathons/almaty.webp" width="1080" height="460" loading="lazy" alt="Панель «Умный город Алматы»: трафик, индекс качества воздуха, температура и нагрузка на сеть">
+            <div class="project__body">
+              <p class="project__date">AITK Hackathon, апрель 2026</p>
+              <h3 class="project__title">Умный город Алматы</h3>
+              <p class="project__text">Прототип городской панели: трафик, качество воздуха, энергосеть и карта событий. Данные демонстрационные. Streamlit, Plotly и Folium, три языка интерфейса.</p>
+              <div class="langs" role="img" aria-label="Python 100 %">
+                <span class="langs__part langs__part--py" style="flex-grow: 1"></span>
+              </div>
+              <p class="langs__text">Python 100&nbsp;%</p>
+              <a class="link" href="https://github.com/b1-o/Almaty-smart-city-">Код панели</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="skills">
+      <h2 class="section__title">Навыки</h2>
+      <p class="section__lead">Закрашенная клетка означает, что приём есть в коде этой работы. Номер работы открывает её.</p>
+      <div class="skills" id="skillsTable"></div>
+    </section>
+
+    <section class="section wrap contacts" id="contacts">
+      <h2 class="section__title">Контакты</h2>
+      <a class="contacts__main" href="https://github.com/b1-o">github.com/b1-o</a>
+      <p class="contacts__text">Вопрос по работам можно задать в <a href="https://github.com/b1-o/college-educational-practice-3rd-year-material-and-etc/issues">Issues репозитория</a>. Там же лежат код этой страницы, все проекты и отчёты.</p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>Учебная практика «Основы веб-разработки», 2026</p>
+    <a class="link" href="#top">Наверх</a>
+  </footer>
+</body>
+</html>
