@@ -22,13 +22,13 @@ function total(work) {
   return work.lines.html + work.lines.css + work.lines.js;
 }
 
-function linesText(count) {
+function linesWord(count) {
   const tens = count % 100;
   const ones = count % 10;
-  if (tens >= 11 && tens <= 14) return `${count} строк кода`;
-  if (ones === 1) return `${count} строка кода`;
-  if (ones >= 2 && ones <= 4) return `${count} строки кода`;
-  return `${count} строк кода`;
+  if (tens >= 11 && tens <= 14) return "строк";
+  if (ones === 1) return "строка";
+  if (ones >= 2 && ones <= 4) return "строки";
+  return "строк";
 }
 
 function pageUrl(work) {
@@ -51,8 +51,6 @@ function createColumn(work, index, max) {
   column.dataset.work = work.number;
   column.setAttribute("role", "tab");
   column.setAttribute("aria-controls", "stand");
-  column.setAttribute("aria-label",
-    `Работа ${work.number}. ${work.title}, ${linesText(total(work))}`);
 
   const bar = element("span", "bar");
   bar.style.setProperty("--share", total(work) / max);
@@ -64,8 +62,11 @@ function createColumn(work, index, max) {
     bar.append(part);
   });
 
+  // Программа чтения с экрана произносит: «288 строк кода. Работа 7. Адаптив»
   const label = element("span", "column__label");
+  const hidden = `${linesWord(total(work))} кода. Работа `;
   label.append(
+    element("span", "visually-hidden", hidden),
     element("span", "column__number", work.number),
     element("span", "column__name", work.short)
   );

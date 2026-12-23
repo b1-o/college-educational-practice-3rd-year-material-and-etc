@@ -304,6 +304,7 @@ a {
 }
 
 .column {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -738,7 +739,10 @@ a {
   }
 
   .column__name {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
   }
 
   .stand {
