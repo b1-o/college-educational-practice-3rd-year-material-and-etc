@@ -1,0 +1,234 @@
+/* ===== Цвета ===== */
+:root {
+  --bg: #eef2f7;          /* фон страницы */
+  --card: #ffffff;        /* карточки */
+  --text: #1f2937;        /* основной текст */
+  --muted: #5b6472;       /* подписи */
+  --border: #d1d5db;      /* рамки полей */
+  --line: #e5e7eb;        /* разделители строк */
+  --accent: #2563eb;      /* кнопка */
+  --accent-hover: #1d4ed8;
+  --on-accent: #ffffff;
+  --error: #dc2626;       /* ошибка */
+  --error-bg: #fef2f2;
+  --ok: #16a34a;          /* верное поле */
+  --weak: #dc2626;        /* слабый пароль */
+  --medium: #f59e0b;      /* средний пароль */
+  --strong: #16a34a;      /* надёжный пароль */
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ===== Карточки ===== */
+.form,
+.list {
+  padding: 24px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.list { margin-top: 20px; }
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 26px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+/* ===== Поля формы ===== */
+.field { margin-bottom: 10px; }
+
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* подсветка поля по результату проверки */
+input.invalid,
+select.invalid {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+input.valid,
+select.valid { border-color: var(--ok); }
+
+/* сообщение об ошибке рядом с полем */
+.error {
+  display: block;
+  min-height: 20px;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--error);
+}
+
+.hint {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* флажок согласия */
+.field .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.check input.invalid {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
+
+/* ===== Индикатор надёжности пароля ===== */
+.strength {
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+#strength {
+  width: 0;
+  height: 100%;
+  transition: width 0.2s;
+}
+
+#strength.weak { width: 33%; background: var(--weak); }
+#strength.medium { width: 66%; background: var(--medium); }
+#strength.strong { width: 100%; background: var(--strong); }
+
+.hint.weak { color: var(--weak); }
+.hint.medium { color: var(--medium); }
+.hint.strong { color: var(--strong); }
+
+/* ===== Кнопки ===== */
+button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--accent-hover); }
+
+button.secondary {
+  border-color: var(--border);
+  color: var(--text);
+  background: var(--card);
+}
+button.secondary:hover:not(:disabled) {
+  border-color: var(--error);
+  color: var(--error);
+  background: var(--card);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* ===== Сообщение о результате ===== */
+#status {
+  min-height: 24px;
+  margin: 12px 0 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+#status.ok { color: var(--ok); }
+#status.bad { color: var(--error); }
+
+/* ===== Список участников ===== */
+#users {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#users li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#users strong { display: block; }
+
+#users span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+#empty { margin: 0 0 4px; }
+
+.footer {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+.footer p { margin: 0; }
+
+/* ===== Узкие экраны ===== */
+@media (max-width: 480px) {
+  body { padding: 16px 10px; }
+  .form, .list { padding: 18px; }
+  h1 { font-size: 24px; }
+}

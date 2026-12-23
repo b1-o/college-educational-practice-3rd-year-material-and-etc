@@ -1,0 +1,310 @@
+/* Компоненты макета. Каждый блок — компонент Figma:
+   кнопка, карточка курса, пункт меню, фильтр, поле ввода, флажок, аватар. */
+
+.icon {
+  display: block;
+  flex: none;
+}
+
+/* Кнопка: обычная 44 px и крупная 52 px */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: var(--tap-min);
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: 700 16px/24px var(--font-family);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.btn--primary:hover {
+  filter: brightness(0.9);
+}
+
+.btn--secondary {
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn--secondary:hover {
+  background: var(--color-bg);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.btn--ghost:hover {
+  background: var(--color-bg);
+}
+
+.btn--large {
+  min-height: 52px;
+  padding: 0 24px;
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Карточка курса */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card__title {
+  color: var(--color-text);
+}
+
+.card__details {
+  color: var(--color-text-secondary);
+}
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card__price {
+  color: var(--color-text);
+}
+
+.card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-accent);
+}
+
+.card--desktop {
+  padding: 20px;
+}
+
+.card--desktop .card__body {
+  min-height: 76px;
+}
+
+.card--desktop .card__footer {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Пункт меню: нижняя панель телефона */
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 76px;
+  min-height: var(--tap-min);
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: 400 13px/18px var(--font-family);
+  cursor: pointer;
+}
+
+.menu-item.is-active {
+  background: var(--color-bg);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* Пункт меню: шапка компьютера */
+.menu-link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--tap-min);
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: 400 16px/24px var(--font-family);
+  cursor: pointer;
+}
+
+.menu-link.is-active {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* Фильтр по категориям */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  box-sizing: border-box;
+  min-height: var(--tap-min);
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 400 16px/24px var(--font-family);
+  cursor: pointer;
+}
+
+.chip.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+/* Поле ввода с видимой подписью */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label {
+  color: var(--color-text);
+}
+
+.field__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 400 16px/24px var(--font-family);
+}
+
+.field__input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.field__input:focus {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Подсказка об ошибке: значок и текст, не только цвет */
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-error);
+  font: 400 13px/18px var(--font-family);
+}
+
+.consent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Флажок согласия: вся строка — нажимаемая область 44 px */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: 400 16px/24px var(--font-family);
+  text-align: left;
+  cursor: pointer;
+}
+
+.check__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 5px;
+  background: var(--color-surface);
+  color: var(--color-surface);
+}
+
+.check__box .icon {
+  display: none;
+}
+
+.check[aria-checked="true"] .check__box {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.check[aria-checked="true"] .check__box .icon {
+  display: block;
+}
+
+/* Аватар */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font: 700 16px/24px var(--font-family);
+  cursor: pointer;
+}

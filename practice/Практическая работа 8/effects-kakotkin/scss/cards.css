@@ -1,0 +1,88 @@
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 700px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  padding: 30px 20px 26px;
+  border-radius: 14px;
+  background-color: var(--surface, #ffffff);
+  color: var(--text, #1f2937);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s;
+  animation: fadeIn 0.8s ease-out backwards;
+}
+.card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.card:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px var(--shadow, rgba(15, 23, 42, 0.18));
+}
+.card h3 {
+  margin: 14px 0 6px;
+  font-size: 20px;
+}
+.card p {
+  margin: 0;
+  color: var(--muted, #5b6472);
+}
+.card .card-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--accent, #2563eb);
+  color: var(--on-accent, #ffffff);
+  font-size: 26px;
+  line-height: 1;
+}
+.card .badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background-color: var(--badge, #dc2626);
+  color: var(--on-badge, #ffffff);
+  font-size: 12px;
+  font-weight: bold;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/*# sourceMappingURL=cards.css.map */

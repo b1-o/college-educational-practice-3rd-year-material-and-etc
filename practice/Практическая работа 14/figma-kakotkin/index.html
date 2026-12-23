@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Какоткин — запись на курс · макет</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/frames.css">
+  <link rel="stylesheet" href="css/canvas.css">
+</head>
+<body class="canvas">
+  <header class="canvas__top">
+    <div>
+      <h1 class="canvas__title">Какоткин — запись на курс</h1>
+      <p class="canvas__sub">
+        Скетч → вайрфрейм → стили и компоненты → макет → прототип
+      </p>
+    </div>
+    <a class="btn btn--primary" href="prototype.html">Открыть прототип</a>
+  </header>
+
+  <main>
+    <section class="canvas__section" id="sketch">
+      <h2>1. Скетч</h2>
+      <div class="canvas__row">
+        <figure class="sketch">
+          <img src="sketch/sketch-phone.svg" width="440" height="640"
+            alt="Набросок экрана телефона: шапка, фильтры, четыре карточки
+            курсов, нижнее меню">
+          <figcaption>Скетч — телефон</figcaption>
+        </figure>
+        <figure class="sketch">
+          <img src="sketch/sketch-desktop.svg" width="1000" height="642"
+            alt="Набросок экрана компьютера: шапка с меню, первый экран,
+            четыре карточки курсов, подвал">
+          <figcaption>Скетч — компьютер</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="canvas__section" id="wireframe">
+      <h2>2. Вайрфрейм</h2>
+      <div class="canvas__row">
+        <div class="artboard" data-frame="wirePhone"
+          data-label="Вайрфрейм — телефон · 390 × 844"></div>
+        <div class="artboard" data-frame="wireDesktop"
+          data-label="Вайрфрейм — компьютер · 1440 × 1024"></div>
+      </div>
+    </section>
+
+    <section class="canvas__section" id="styles">
+      <h2>3. Стили и компоненты</h2>
+      <div class="canvas__row">
+        <div class="artboard" data-frame="styles"
+          data-label="Лист стилей"></div>
+      </div>
+      <div class="canvas__row">
+        <div class="artboard" data-frame="components"
+          data-label="Лист компонентов"></div>
+      </div>
+    </section>
+
+    <section class="canvas__section" id="mockup">
+      <h2>4. Макет</h2>
+      <div class="canvas__row">
+        <div class="artboard" data-frame="mockPhone"
+          data-label="Макет — Курсы · 390 × 844"></div>
+        <div class="artboard" data-frame="mockSignup"
+          data-label="Макет — Запись на курс · 390 × 844"></div>
+        <div class="artboard" data-frame="mockSignupErrors"
+          data-label="Макет — Запись на курс · ошибки · 390 × 844"></div>
+        <div class="artboard" data-frame="mockSuccess"
+          data-label="Макет — Заявка принята · 390 × 844"></div>
+      </div>
+      <div class="canvas__row">
+        <div class="artboard" data-frame="mockDesktop"
+          data-label="Макет — компьютер · 1440 × 1024"></div>
+      </div>
+    </section>
+
+    <section class="canvas__section" id="prototype">
+      <h2>5. Прототип</h2>
+      <div class="flow">
+        <div class="artboard" data-frame="mockPhone"
+          data-label="Экран 1 · Курсы"></div>
+        <div class="flow__link">
+          <svg width="180" height="24" viewBox="0 0 180 24"
+            aria-hidden="true">
+            <path d="M4 12h168M164 4l8 8-8 8" fill="none" stroke="#0F766E"
+              stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+          <span class="flow__caption">
+            Нажатие «Записаться»<br>On click · Navigate to
+          </span>
+        </div>
+        <div class="artboard" data-frame="mockSignup"
+          data-label="Экран 2 · Запись на курс"></div>
+        <div class="flow__link">
+          <svg width="180" height="24" viewBox="0 0 180 24"
+            aria-hidden="true">
+            <path d="M4 12h168M164 4l8 8-8 8" fill="none" stroke="#0F766E"
+              stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+          <span class="flow__caption">
+            Нажатие «Отправить заявку»<br>On click · Navigate to
+          </span>
+        </div>
+        <div class="artboard" data-frame="mockSuccess"
+          data-label="Экран 3 · Заявка принята"></div>
+      </div>
+      <p class="flow__note">
+        Кнопки «Назад» и «Вернуться к курсам» возвращают на экран 1
+        (Navigate to). Фильтры и флажок согласия работают.
+      </p>
+    </section>
+  </main>
+
+  <script src="js/screens.js"></script>
+  <script src="js/canvas.js"></script>
+</body>
+</html>

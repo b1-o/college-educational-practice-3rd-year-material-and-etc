@@ -1,0 +1,147 @@
+/* ===== Цвета калькулятора ===== */
+:root {
+  --bg: #eef2f7;          /* фон страницы */
+  --card: #ffffff;        /* корпус калькулятора */
+  --text: #1f2937;        /* основной текст */
+  --muted: #5b6472;       /* подписи */
+  --display-bg: #111827;  /* экран */
+  --display-text: #f9fafb;
+  --digit: #f3f4f6;       /* цифры — светлые */
+  --digit-hover: #e5e7eb;
+  --service: #d1d5db;     /* C и ⌫ */
+  --service-hover: #9ca3af;
+  --op: #f59e0b;          /* действия — цветные */
+  --op-hover: #d97706;
+  --equals: #2563eb;      /* «=» выделена */
+  --equals-hover: #1d4ed8;
+  --on-color: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.calc {
+  width: 100%;
+  max-width: 360px;
+  padding: 20px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 26px;
+  text-align: center;
+}
+
+/* ===== Экран ===== */
+.display {
+  min-height: 76px;
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--display-bg);
+  color: var(--display-text);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.display.long { font-size: 26px; }
+
+/* ===== Сетка кнопок 4 × 5 ===== */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.keys button {
+  height: 60px;
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--digit);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.keys button:hover { background: var(--digit-hover); }
+.keys button:active { transform: scale(0.96); }
+
+.keys .op {
+  background: var(--op);
+  color: var(--on-color);
+}
+.keys .op:hover { background: var(--op-hover); }
+
+.keys .service { background: var(--service); }
+.keys .service:hover { background: var(--service-hover); }
+
+.keys #equals {
+  background: var(--equals);
+  color: var(--on-color);
+}
+.keys #equals:hover { background: var(--equals-hover); }
+
+/* кнопка «0» занимает две колонки */
+.keys .zero { grid-column: span 2; }
+
+button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* ===== История ===== */
+.history { margin-top: 18px; }
+.history h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+#history {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted);
+}
+#history li { min-height: 24px; }
+#stats {
+  margin: 8px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+#clearHistory {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--service);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  cursor: pointer;
+}
+#clearHistory:hover { background: var(--digit); }
+
+.footer {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+.footer p { margin: 0; }

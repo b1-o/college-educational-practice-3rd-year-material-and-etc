@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учебное портфолио Матвея Какоткина">
+  <title>Какоткин Матвей — портфолио</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__name" href="#top">Какоткин Матвей</a>
+      <button class="burger" type="button"
+              aria-label="Открыть меню"
+              aria-expanded="false" aria-controls="menu">
+        <span class="burger__line"></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Основное меню">
+        <ul class="menu__list">
+          <li><a class="menu__link" href="#about">Обо мне</a></li>
+          <li><a class="menu__link" href="#skills">Навыки</a></li>
+          <li><a class="menu__link" href="#projects">Проекты</a></li>
+          <li><a class="menu__link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section hero" id="about">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__kicker">Обо мне</p>
+          <h1 class="hero__title">Привет! Я Матвей Какоткин</h1>
+          <p class="hero__lead">Студент 3 курса Инновационного
+            технического колледжа города Алматы. Специальность —
+            «Системы информационной безопасности».</p>
+          <p class="hero__text">Учусь разрабатывать сайты: верстаю
+            на HTML и CSS, пишу код на JavaScript, работаю с Git и GitHub.
+            Ниже собраны учебные проекты, которые я сделал на практике.</p>
+          <a class="button" href="#projects">Смотреть проекты</a>
+        </div>
+        <div class="hero__avatar" aria-hidden="true">МК</div>
+      </div>
+    </section>
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section__title">Навыки</h2>
+        <ul class="skills">
+          <li class="skill">
+            <h3 class="skill__title">HTML5</h3>
+            <p class="skill__text">Семантическая разметка и доступность</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">CSS3</h3>
+            <p class="skill__text">Flexbox, Grid, адаптивная вёрстка</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">JavaScript</h3>
+            <p class="skill__text">DOM, события, формы, localStorage</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">Git и GitHub</h3>
+            <p class="skill__text">Коммиты, ветки, слияния, публикация</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">VS Code</h3>
+            <p class="skill__text">Emmet, расширения, встроенный терминал</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__title">DevTools</h3>
+            <p class="skill__text">Консоль, сеть и отладка кода</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <h2 class="section__title">Проекты</h2>
+        <div class="projects">
+          <article class="card">
+            <img class="card__image" src="images/project-calc.jpg"
+                 alt="Страница «Калькулятор»" width="1200" height="800">
+            <div class="card__body">
+              <h3 class="card__title">Калькулятор</h3>
+              <p class="card__text">Четыре действия, цепочки вычислений,
+                ввод с клавиатуры и история последних
+                пяти вычислений.</p>
+              <ul class="card__tags">
+                <li>CSS Grid</li>
+                <li>JavaScript</li>
+              </ul>
+              <a class="card__link"
+                 href="../calc-kakotkin/index.html">Открыть проект</a>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card__image" src="images/project-todo.jpg"
+                 alt="Страница «Список дел»" width="1200" height="800">
+            <div class="card__body">
+              <h3 class="card__title">Список дел</h3>
+              <p class="card__text">Задачи с приоритетами, фильтры «Все»,
+                «Активные» и «Выполненные»,
+                редактирование по двойному щелчку.</p>
+              <ul class="card__tags">
+                <li>JavaScript</li>
+                <li>DOM</li>
+              </ul>
+              <a class="card__link"
+                 href="../todo-kakotkin/index.html">Открыть проект</a>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card__image" src="images/project-register.jpg"
+                 alt="Страница «Форма регистрации»" width="1200" height="800">
+            <div class="card__body">
+              <h3 class="card__title">Форма регистрации</h3>
+              <p class="card__text">Проверка полей, индикатор
+                надёжности пароля, отправка данных
+                на сервер и сохранение участников
+                в localStorage.</p>
+              <ul class="card__tags">
+                <li>Формы</li>
+                <li>JSON</li>
+                <li>localStorage</li>
+              </ul>
+              <a class="card__link"
+                 href="../register-kakotkin/index.html">Открыть проект</a>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card__image" src="images/project-landing.jpg"
+                 alt="Лендинг «Горизонт»" width="900" height="600">
+            <div class="card__body">
+              <h3 class="card__title">Лендинг «Горизонт»</h3>
+              <p class="card__text">Сайт турагентства: первый экран,
+                галерея на Flexbox и Grid, отзывы
+                и подвал.</p>
+              <ul class="card__tags">
+                <li>Flexbox</li>
+                <li>Grid</li>
+                <li>Адаптивность</li>
+              </ul>
+              <a class="card__link"
+                 href="../landing-kakotkin/index.html">Открыть проект</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="contacts">
+      <div class="container">
+        <h2 class="section__title">Контакты</h2>
+        <p class="section__lead">Связаться со мной можно по почте
+          или через GitHub.</p>
+        <ul class="contacts">
+          <li class="contact">
+            <span class="contact__label">Почта</span>
+            <a class="contact__link"
+               href="mailto:kakotkin@example.com">kakotkin@example.com</a>
+          </li>
+          <li class="contact">
+            <span class="contact__label">GitHub</span>
+            <a class="contact__link" href="https://github.com/your-login"
+               target="_blank" rel="noopener">github.com/your-login</a>
+          </li>
+          <li class="contact">
+            <span class="contact__label">Город</span>
+            <span class="contact__value">Алматы</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__text">© 2026 Какоткин Матвей. Учебное портфолио.</p>
+      <p class="footer__note">Сделано на HTML, CSS и JavaScript.</p>
+    </div>
+  </footer>
+  <button class="up" type="button" aria-label="Наверх">↑</button>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Таймер и секундомер</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <h1>Таймер и секундомер</h1>
+
+    <div class="tools">
+      <!-- секундомер -->
+      <section class="card" id="stopwatch">
+        <h2>Секундомер</h2>
+        <p class="display" id="swDisplay">00:00.00</p>
+        <div class="buttons">
+          <button type="button" id="swStart" class="primary">Старт</button>
+          <button type="button" id="swPause" disabled>Пауза</button>
+          <button type="button" id="swLap" disabled>Круг</button>
+          <button type="button" id="swReset" class="danger" disabled>Сброс</button>
+        </div>
+        <ul id="laps" class="laps"></ul>
+      </section>
+
+      <!-- таймер -->
+      <section class="card" id="timer">
+        <h2>Таймер</h2>
+        <form id="timerForm" novalidate>
+          <div class="fields">
+            <label for="minutes">Минуты
+              <input id="minutes" type="number" min="0" step="1" value="1">
+            </label>
+            <label for="seconds">Секунды
+              <input id="seconds" type="number" min="0" max="59"
+                     step="1" value="30">
+            </label>
+          </div>
+          <p class="display" id="timerDisplay">01:30</p>
+          <div class="buttons">
+            <button type="submit" id="timerStart" class="primary">Старт</button>
+            <button type="button" id="timerStop" disabled>Стоп</button>
+          </div>
+          <p id="timerMessage" class="message" role="alert"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Учебная практика · Какоткин Матвей · 2026</p>
+  </footer>
+</body>
+</html>

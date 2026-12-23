@@ -1,0 +1,83 @@
+{
+  "wireframe-phone.svg": {
+    "size": [
+      390,
+      844
+    ],
+    "layers": 17,
+    "texts": 15,
+    "bytes": 6526
+  },
+  "wireframe-desktop.svg": {
+    "size": [
+      1440,
+      1024
+    ],
+    "layers": 16,
+    "texts": 9,
+    "bytes": 8724
+  },
+  "styles.svg": {
+    "size": [
+      1440,
+      550
+    ],
+    "layers": 15,
+    "texts": 29,
+    "bytes": 6391
+  },
+  "components.svg": {
+    "size": [
+      1440,
+      646
+    ],
+    "layers": 10,
+    "texts": 25,
+    "bytes": 7316
+  },
+  "mockup-phone-courses.svg": {
+    "size": [
+      390,
+      844
+    ],
+    "layers": 35,
+    "texts": 26,
+    "bytes": 8706
+  },
+  "mockup-phone-signup.svg": {
+    "size": [
+      390,
+      844
+    ],
+    "layers": 14,
+    "texts": 14,
+    "bytes": 3934
+  },
+  "mockup-phone-signup-errors.svg": {
+    "size": [
+      390,
+      844
+    ],
+    "layers": 14,
+    "texts": 18,
+    "bytes": 5445
+  },
+  "mockup-phone-success.svg": {
+    "size": [
+      390,
+      844
+    ],
+    "layers": 10,
+    "texts": 9,
+    "bytes": 2664
+  },
+  "mockup-desktop.svg": {
+    "size": [
+      1440,
+      1024
+    ],
+    "layers": 46,
+    "texts": 39,
+    "bytes": 14689
+  }
+}

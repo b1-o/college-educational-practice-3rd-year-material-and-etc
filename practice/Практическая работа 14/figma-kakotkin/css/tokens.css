@@ -1,0 +1,64 @@
+/* Стили макета «Какоткин — запись на курс».
+   В Figma эти значения сохраняются как локальные стили (Local styles). */
+
+:root {
+  /* Цветовые стили: правило 60–30–10 */
+  --color-bg: #F1F5F9;              /* Фон — 60 % */
+  --color-surface: #FFFFFF;         /* Поверхность — 30 % */
+  --color-text: #0F172A;            /* Основной текст */
+  --color-text-secondary: #475569;  /* Вторичный текст */
+  --color-accent: #0F766E;          /* Акцент — 10 % */
+  --color-border: #CBD5E1;          /* Граница */
+  --color-error: #B91C1C;           /* Ошибка: только подсказки формы */
+
+  /* Шрифт: Roboto, есть казахские буквы ә ғ қ ң ө ұ ү һ і */
+  --font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+
+  /* Скругления */
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 22px;
+
+  /* Минимальная высота нажимаемого элемента на телефоне */
+  --tap-min: 44px;
+}
+
+/* Стили текста: шкала 32 / 24 / 20 / 16 / 13 px */
+.text-h1 {
+  font-family: var(--font-family);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+}
+
+.text-h2 {
+  font-family: var(--font-family);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.text-card-title {
+  font-family: var(--font-family);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.text-body {
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.text-caption {
+  font-family: var(--font-family);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}

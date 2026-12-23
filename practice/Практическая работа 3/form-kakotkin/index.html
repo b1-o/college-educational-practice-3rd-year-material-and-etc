@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация на IT-олимпиаду</title>
+</head>
+<body>
+  <header>
+    <h1>Регистрация на IT-олимпиаду &laquo;Код&raquo;</h1>
+    <p>Олимпиада пройдёт 15&ndash;16 марта в главном корпусе колледжа. Заполните
+      анкету &mdash; и оргкомитет пришлёт приглашение на вашу почту.</p>
+  </header>
+
+  <main>
+    <section id="olympiad">
+      <h2>О мероприятии</h2>
+      <figure>
+        <img src="images/olympiad.jpg"
+             alt="Афиша IT-олимпиады «Код»: ноутбук с кодом, кубок, медаль и секундомер"
+             width="640" height="360">
+        <figcaption>Афиша IT-олимпиады «Код»: Алматы, пр. Абая, 52г, 15–16 марта</figcaption>
+      </figure>
+      <p>К участию приглашаются студенты 1&ndash;3 курсов. Соревнование
+        индивидуальное: за три часа нужно решить задачи по алгоритмам, вёрстке,
+        базам данных и информационной безопасности.</p>
+      <p>Победители получат дипломы и призы от партнёров, а все участники
+        &mdash; сертификаты.</p>
+      <img src="images/teams.jpg"
+           alt="Участники олимпиады за компьютерами в компьютерном классе"
+           width="640" title="Компьютерный класс, в котором пройдёт олимпиада"
+           loading="lazy">
+    </section>
+
+    <section id="media">
+      <h2>Видео и место проведения</h2>
+      <video src="video/promo.mp4" poster="video/poster.jpg" controls width="480">
+        Ваш браузер не поддерживает видео.
+      </video>
+      <p>Короткий промо-ролик олимпиады: афиша, компьютерный класс и зал
+        соревнований.</p>
+      <figure>
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=76.913495%2C43.237828&amp;z=17&amp;pt=76.913495%2C43.237828%2Cpm2rdm"
+                title="Карта места проведения олимпиады"
+                width="640" height="450" allowfullscreen></iframe>
+        <figcaption>Место проведения: Алматы, пр. Абая, 52г</figcaption>
+      </figure>
+    </section>
+
+    <section id="form">
+      <h2>Анкета участника</h2>
+      <form action="/register" method="post">
+        <fieldset>
+          <legend>Личные данные</legend>
+          <p>
+            <label for="fullname">ФИО:</label><br>
+            <input type="text" id="fullname" name="fullname"
+                   placeholder="Какоткин Матвей" required minlength="5">
+          </p>
+          <p>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email"
+                   placeholder="student@example.com" required>
+          </p>
+          <p>
+            <label for="phone">Телефон:</label><br>
+            <input type="tel" id="phone" name="phone" placeholder="+77011234567"
+                   pattern="\+7[0-9]{10}" title="Телефон в формате +77011234567"
+                   required>
+          </p>
+          <p>
+            <label for="birth">Дата рождения:</label><br>
+            <input type="date" id="birth" name="birth"
+                   min="2000-01-01" max="2010-12-31" required>
+          </p>
+          <p>Курс:<br>
+            <input type="radio" id="course1" name="course" value="1">
+            <label for="course1">1 курс</label>
+            <input type="radio" id="course2" name="course" value="2">
+            <label for="course2">2 курс</label>
+            <input type="radio" id="course3" name="course" value="3" checked>
+            <label for="course3">3 курс</label>
+          </p>
+          <p>
+            <label for="group">Группа:</label><br>
+            <select id="group" name="group" required>
+              <option value="">— выберите —</option>
+              <option value="tib24">ТИБ-24</option>
+              <option value="tib24r">ТИБ-24Р</option>
+              <option value="tisd23">ТИСД-23</option>
+              <option value="other">Другая</option>
+            </select>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Дополнительные сведения</legend>
+          <p>Интересующие направления:<br>
+            <input type="checkbox" id="track-algorithms" name="tracks" value="algorithms">
+            <label for="track-algorithms">Алгоритмы и программирование</label><br>
+            <input type="checkbox" id="track-web" name="tracks" value="web">
+            <label for="track-web">Вёрстка и веб-разработка</label><br>
+            <input type="checkbox" id="track-databases" name="tracks" value="databases">
+            <label for="track-databases">Базы данных</label><br>
+            <input type="checkbox" id="track-security" name="tracks" value="security">
+            <label for="track-security">Информационная безопасность</label>
+          </p>
+          <p>
+            <label for="experience">Опыт программирования, лет:</label><br>
+            <input type="number" id="experience" name="experience"
+                   min="0" max="10" step="1" value="1">
+          </p>
+          <p>
+            <label for="level">Уровень подготовки (от 1 до 10):</label><br>
+            <input type="range" id="level" name="level"
+                   min="1" max="10" step="1" value="5">
+          </p>
+          <p>
+            <label for="about">О себе:</label><br>
+            <textarea id="about" name="about" rows="4" cols="50" maxlength="300"
+                      placeholder="Что вы уже умеете и чего ждёте от олимпиады"></textarea>
+          </p>
+          <p>
+            <label for="photo">Фото участника:</label><br>
+            <input type="file" id="photo" name="photo" accept="image/*">
+          </p>
+          <p>
+            <label for="color">Любимый цвет:</label><br>
+            <input type="color" id="color" name="color" value="#2a6fdb">
+          </p>
+          <p>
+            <label for="portfolio">Ссылка на профиль или сайт (если есть):</label><br>
+            <input type="url" id="portfolio" name="portfolio"
+                   placeholder="https://github.com/username">
+          </p>
+        </fieldset>
+
+        <p>
+          <input type="checkbox" id="agree" name="agree" required>
+          <label for="agree">Согласен с правилами проведения олимпиады</label>
+        </p>
+        <button type="submit">Отправить</button>
+        <button type="reset">Очистить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p><small>&copy; 2026 Оргкомитет IT-олимпиады &laquo;Код&raquo;</small></p>
+  </footer>
+</body>
+</html>

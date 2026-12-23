@@ -1,0 +1,204 @@
+/* ===== Цвета ===== */
+:root {
+  --bg: #eef2f7;          /* фон страницы */
+  --card: #ffffff;        /* карточка */
+  --text: #1f2937;        /* основной текст */
+  --muted: #5b6472;       /* подписи */
+  --border: #d1d5db;      /* рамки полей */
+  --line: #e5e7eb;        /* разделители строк */
+  --accent: #2563eb;      /* кнопка «Добавить», выбранный фильтр */
+  --accent-hover: #1d4ed8;
+  --on-accent: #ffffff;
+  --high: #ef4444;        /* полоса высокого приоритета */
+  --medium: #f59e0b;      /* полоса среднего приоритета */
+  --low: #22c55e;         /* полоса низкого приоритета */
+  --danger: #e11d48;      /* кнопка удаления */
+  --danger-hover: #be123c;
+  --error: #b91c1c;       /* сообщение об ошибке */
+  --done: #9ca3af;        /* выполненная задача, номера */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  width: 100%;
+  max-width: 600px;
+  padding: 24px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  text-align: center;
+}
+
+/* ===== Форма ===== */
+#form { display: flex; gap: 8px; }
+
+#input,
+#priority {
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+}
+#input { flex: 1; min-width: 0; }
+#input:focus,
+#priority:focus { border-color: var(--accent); }
+
+#add {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+  cursor: pointer;
+}
+#add:hover { background: var(--accent-hover); }
+
+.error {
+  min-height: 21px;
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: var(--error);
+}
+
+/* ===== Фильтры ===== */
+.filters { display: flex; gap: 8px; margin-bottom: 14px; }
+
+.filter {
+  flex: 1;
+  padding: 8px 10px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  cursor: pointer;
+}
+.filter:hover { border-color: var(--accent); }
+.filter.active {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+/* ===== Список задач ===== */
+#list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid transparent;
+}
+.task.high { border-left-color: var(--high); }
+.task.medium { border-left-color: var(--medium); }
+.task.low { border-left-color: var(--low); }
+
+.task input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.num {
+  min-width: 26px;
+  font-size: 13px;
+  color: var(--done);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+/* выполненная задача: зачёркнутый серый текст */
+.task.done .text {
+  color: var(--done);
+  text-decoration: line-through;
+}
+
+.edit {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+}
+
+.delete {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--on-accent);
+  background: var(--danger);
+  cursor: pointer;
+}
+.delete:hover { background: var(--danger-hover); }
+
+/* скрытая задача (правило стоит после .task, поэтому побеждает) */
+.hidden { display: none; }
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+#counter { margin: 14px 0 0; color: var(--muted); }
+.hint { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+.footer {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+.footer p { margin: 0; }
+
+/* ===== Узкие экраны ===== */
+@media (max-width: 480px) {
+  #form { flex-wrap: wrap; }
+  #input { flex-basis: 100%; }
+  #priority,
+  #add { flex: 1; }
+}

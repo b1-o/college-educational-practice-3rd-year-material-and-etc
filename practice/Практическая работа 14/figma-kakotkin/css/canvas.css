@@ -1,0 +1,253 @@
+/* Холст с фреймами (index.html) и страница прототипа (prototype.html) */
+
+[hidden] {
+  display: none !important;
+}
+
+body.canvas {
+  min-width: 1934px;
+  margin: 0;
+  background: #E9EDF2;
+  color: var(--color-text);
+  font: 400 16px/24px var(--font-family);
+}
+
+.canvas__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 32px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.canvas__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.canvas__sub {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.canvas__top .btn {
+  text-decoration: none;
+}
+
+.canvas__section {
+  padding: 32px;
+}
+
+.canvas__section h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.canvas__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.artboard {
+  flex: none;
+}
+
+.artboard__label {
+  margin-bottom: 8px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Тень холста вокруг фрейма — к самому макету не относится */
+.artboard__frame {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14), 0 10px 28px rgba(15, 23, 42, 0.1);
+}
+
+.sketch {
+  margin: 0;
+}
+
+.sketch img {
+  display: block;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14), 0 10px 28px rgba(15, 23, 42, 0.1);
+}
+
+.sketch figcaption {
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Схема переходов прототипа */
+.flow {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.flow__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  width: 180px;
+  padding-top: 424px;
+}
+
+.flow__caption {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.flow__note {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Прототип */
+body.proto {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: #E9EDF2;
+  color: var(--color-text);
+  font: 400 16px/24px var(--font-family);
+}
+
+.proto__bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.proto__back {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.proto__title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.proto__steps {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.proto__steps li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.proto__steps li.is-current {
+  background: var(--color-accent);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.proto__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.device {
+  flex: none;
+  padding: 12px;
+  border-radius: 44px;
+  background: var(--color-text);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.device__screen {
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--color-bg);
+}
+
+.is-entering {
+  animation: enter 0.22s ease-out;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-entering {
+    animation: none;
+  }
+}
+
+/* На телефоне прототип занимает весь экран */
+@media (max-width: 480px) {
+  .proto__title,
+  .proto__back {
+    display: none;
+  }
+
+  .proto__steps {
+    margin: 0 auto;
+  }
+
+  .proto__main {
+    padding: 0;
+  }
+
+  .device {
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .device__screen {
+    width: 100vw;
+    height: calc(100vh - 57px);
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  .device__screen .screen--phone {
+    width: 100%;
+    height: 100%;
+    min-height: 640px;
+    overflow-y: auto;
+  }
+}

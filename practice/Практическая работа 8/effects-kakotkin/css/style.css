@@ -1,0 +1,222 @@
+/* ===== Тема: переменные ===== */
+:root {
+  --bg: #f4f6fb;                      /* фон страницы */
+  --surface: #ffffff;                 /* поверхность: шапка, карточки, плитки */
+  --text: #1f2937;                    /* основной текст */
+  --muted: #5b6472;                   /* приглушённый текст */
+  --accent: #2563eb;                  /* акцентный цвет */
+  --accent-soft: #db2777;             /* второй цвет для кнопки «Смена цвета» */
+  --on-accent: #ffffff;               /* текст на акцентном фоне */
+  --border: #d1d5db;                  /* рамки и кольцо индикатора */
+  --badge: #dc2626;                   /* фон значка NEW */
+  --on-badge: #ffffff;                /* текст значка */
+  --shadow: rgba(15, 23, 42, 0.18);   /* тень кнопок и карточек */
+}
+body.dark {
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #60a5fa;
+  --accent-soft: #f472b6;
+  --on-accent: #0b1220;
+  --border: #374151;
+  --badge: #f87171;
+  --on-badge: #1f2937;
+  --shadow: rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s, color 0.4s;   /* плавная смена темы */
+}
+
+/* ===== Шапка ===== */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 40px;
+  background: var(--surface);
+  transition: background 0.4s;
+}
+.header h1 { margin: 0; font-size: 24px; }
+
+.theme-btn {
+  padding: 10px 18px;
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.theme-btn:hover { background: var(--accent); color: var(--on-accent); }
+
+/* ===== Общие блоки ===== */
+.container { max-width: 1000px; margin: 0 auto; padding: 10px 20px; }
+section { margin: 40px 0; }
+h2 { margin: 0 0 16px; font-size: 22px; }
+.lead { margin: 0 0 20px; color: var(--muted); }
+
+/* ===== Кнопки с переходами ===== */
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 480px) {
+  .buttons { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 700px) {
+  .buttons { grid-template-columns: repeat(3, 1fr); }
+}
+.btn {
+  display: inline-block;
+  padding: 14px 26px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* 1. Смена цвета фона */
+.btn-color { transition: background 0.3s ease; }
+.btn-color:hover { background: var(--accent-soft); }
+/* 2. Увеличение */
+.btn-grow { transition: transform 0.3s ease-out; }
+.btn-grow:hover { transform: scale(1.1); }
+/* 3. Подъём с тенью */
+.btn-up { transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; }
+.btn-up:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px var(--shadow);
+}
+/* 4. Контурная кнопка: прозрачный фон и рамка, при наведении фон заливается */
+.btn-outline {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+  transition: background 0.25s ease-in, color 0.25s ease-in;
+}
+.btn-outline:hover { background: var(--accent); color: var(--on-accent); }
+/* 5. Поворот значка-стрелки внутри кнопки на 90° */
+.btn-arrow .arrow {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.4s ease-in-out;
+}
+.btn-arrow:hover .arrow { transform: rotate(90deg); }
+/* 6. Нажатие: при :active кнопка немного уменьшается */
+.btn-press { transition: transform 0.1s ease-out; }
+.btn-press:active { transform: scale(0.95); }
+
+/* Фокус с клавиатуры */
+.btn:focus-visible, .theme-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ===== Анимации ===== */
+.demos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 700px) {
+  .demos { grid-template-columns: repeat(3, 1fr); }
+}
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 20px;
+  border-radius: 14px;
+  background: var(--surface);
+  transition: background 0.4s;
+}
+.caption { margin: 0; color: var(--muted); }
+
+/* Индикатор загрузки: квадрат с рамкой, скруглённый в круг */
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 6px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Волна из трёх точек с разной задержкой */
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+}
+.dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: wave 1.2s ease-in-out infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Мигающий курсор после текста */
+.typing {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  margin: 0;
+  font-weight: 600;
+}
+.typing::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 22px;
+  margin-left: 4px;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+/* ===== Ключевые кадры ===== */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* ===== Подвал ===== */
+.footer {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.footer p { margin: 0; }
+
+/* ===== Уважение к настройке «уменьшить движение» ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

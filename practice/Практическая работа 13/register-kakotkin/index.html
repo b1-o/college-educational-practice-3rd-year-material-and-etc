@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация на курсы</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <!-- форма регистрации -->
+    <form id="form" class="form" novalidate>
+      <h1>Регистрация на курсы</h1>
+
+      <div class="field">
+        <label for="name">ФИО</label>
+        <input id="name" name="name" autocomplete="name">
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" placeholder="+77011234567">
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="birth">Дата рождения</label>
+        <input id="birth" name="birth" type="date">
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="group">Группа</label>
+        <select id="group" name="group">
+          <option value="">— выберите группу —</option>
+          <option value="Веб-разработка">Веб-разработка</option>
+          <option value="Сетевое администрирование">
+            Сетевое администрирование</option>
+          <option value="Информационная безопасность">
+            Информационная безопасность</option>
+        </select>
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password"
+               autocomplete="new-password">
+        <small class="error"></small>
+        <div class="strength" aria-hidden="true">
+          <div id="strength"></div>
+        </div>
+        <small id="strengthText" class="hint"></small>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Повтор пароля</label>
+        <input id="confirm" name="confirm" type="password"
+               autocomplete="new-password">
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label class="check" for="agree">
+          <input id="agree" name="agree" type="checkbox">
+          <span>Согласен с правилами курса</span>
+        </label>
+        <small class="error"></small>
+      </div>
+
+      <button id="submit" type="submit">Зарегистрироваться</button>
+      <p id="status" role="status"></p>
+    </form>
+
+    <!-- список участников -->
+    <section class="list">
+      <h2>Зарегистрированные участники</h2>
+      <ul id="users"></ul>
+      <p id="empty" class="hint">Пока нет участников</p>
+      <button id="clear" type="button" class="secondary" disabled>
+        Очистить список
+      </button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Учебная практика · Какоткин Матвей · 2026</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

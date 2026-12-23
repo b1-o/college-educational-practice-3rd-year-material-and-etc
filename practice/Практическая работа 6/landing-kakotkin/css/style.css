@@ -1,0 +1,214 @@
+/* Сброс: размеры считаются вместе с padding и border */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1d2b36;
+  background: #f4f7f9;
+}
+
+/* ---------- Flexbox: шапка ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;   /* логотип слева, меню справа */
+  align-items: center;             /* по центру по высоте */
+  flex-wrap: wrap;                  /* на узком экране меню уходит под логотип */
+  gap: 12px 20px;
+  padding: 16px 40px;
+  background: #12343b;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffd166;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 30px;
+  height: 30px;
+}
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;                        /* промежутки между пунктами */
+}
+.menu a {
+  color: white;
+  text-decoration: none;
+}
+.menu a:hover {
+  color: #ffd166;
+}
+
+/* ---------- Flexbox: первый экран ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;           /* элементы в столбец */
+  justify-content: center;          /* по центру по вертикали */
+  align-items: center;             /* по центру по горизонтали */
+  min-height: 520px;
+  padding: 40px 20px;
+  text-align: center;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  background:
+    linear-gradient(rgba(18, 52, 59, 0.66), rgba(18, 52, 59, 0.66)),
+    url("../images/hero.jpg") center / cover;
+}
+.hero h1 {
+  max-width: 800px;
+  margin: 0 0 14px;
+  font-size: 46px;
+  line-height: 1.2;
+}
+.hero p {
+  margin: 0;
+  font-size: 20px;
+}
+.btn {
+  margin-top: 26px;
+  padding: 14px 34px;
+  background: #ffd166;
+  color: #12343b;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+}
+.btn:hover {
+  background: #ffbf3f;
+}
+
+/* ---------- Общие стили секций ---------- */
+.section {
+  max-width: 1120px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+.section--narrow {
+  max-width: 900px;
+}
+.section-title {
+  margin: 0 0 24px;
+  font-size: 30px;
+  text-align: center;
+}
+
+/* ---------- Flexbox: преимущества ---------- */
+.features {
+  display: flex;
+  flex-wrap: wrap;                  /* переносить на узком экране */
+  gap: 20px;
+}
+.feature {
+  flex: 1 1 250px;                  /* растягиваться, сжиматься, база 250px */
+  display: flex;
+  flex-direction: column;           /* столбец внутри карточки */
+  padding: 24px;
+  background: white;
+  border-top: 4px solid #ff7a59;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(18, 52, 59, 0.08);
+}
+.feature h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+.feature p {
+  margin: 0;
+  line-height: 1.5;
+  color: #4a5a66;
+}
+.feature-link {
+  margin-top: auto;                 /* прижать ссылку к низу карточки */
+  padding-top: 16px;
+  color: #0f6f7a;
+  font-weight: bold;
+  text-decoration: none;
+}
+.feature-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Grid: галерея ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 180px;
+  gap: 12px;
+}
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                 /* заполнить ячейку без искажений */
+  border-radius: 8px;
+}
+.gallery .big {
+  grid-column: span 2;               /* на 2 колонки */
+  grid-row: span 2;                  /* и на 2 строки */
+}
+.gallery .wide {
+  grid-column: span 2;               /* на 2 колонки */
+}
+
+/* ---------- Grid: отзывы ---------- */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.review {
+  padding: 22px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(18, 52, 59, 0.08);
+}
+.rating {
+  margin-bottom: 10px;
+  color: #e08a00;
+  letter-spacing: 2px;
+}
+.review p {
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+.author {
+  font-weight: bold;
+  color: #0f6f7a;
+}
+
+/* ---------- Grid: подвал ---------- */
+.footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 36px 20px;
+  background: #12343b;
+  color: #d7e3e6;
+  text-align: center;
+  overflow-wrap: anywhere;         /* длинный e-mail переносится в узкой колонке */
+}
+.footer h3 {
+  margin: 0 0 10px;
+  color: #ffd166;
+  font-size: 18px;
+}
+.footer p {
+  margin: 4px 0;
+}
+.footer a {
+  color: #d7e3e6;
+  text-decoration: none;
+}
+.footer a:hover {
+  color: #ffd166;
+}

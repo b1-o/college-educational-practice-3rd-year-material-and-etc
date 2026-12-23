@@ -1,0 +1,101 @@
+// ===== Карточки (SCSS) =====
+// Цвета темы записаны в переменные SCSS как ссылки на CSS-переменные,
+// поэтому карточки перекрашиваются вместе с темой.
+// Второе значение в var() — запасное: цвет светлой темы на случай,
+// если переменная не объявлена.
+$surface: var(--surface, #ffffff);
+$text: var(--text, #1f2937);
+$muted: var(--muted, #5b6472);
+$accent: var(--accent, #2563eb);
+$on-accent: var(--on-accent, #ffffff);
+$badge: var(--badge, #dc2626);
+$on-badge: var(--on-badge, #ffffff);
+$shadow: var(--shadow, rgba(15, 23, 42, 0.18));
+
+// Размеры
+$radius: 14px;
+$icon: 56px;
+$lift: -8px;
+
+// Миксин: центрирование содержимого по обеим осям
+@mixin center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  @include center;
+  flex-direction: column;
+  position: relative;
+  padding: 30px 20px 26px;
+  border-radius: $radius;
+  background-color: $surface;
+  color: $text;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s;
+  animation: fadeIn 0.8s ease-out backwards;   // карточка появляется и освобождает transform
+
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.4s; }
+
+  &:hover {
+    transform: translateY($lift);
+    box-shadow: 0 14px 28px $shadow;
+  }
+
+  h3 {
+    margin: 14px 0 6px;
+    font-size: 20px;
+  }
+
+  p {
+    margin: 0;
+    color: $muted;
+  }
+
+  .card-icon {
+    @include center;
+    width: $icon;
+    height: $icon;
+    border-radius: 50%;
+    background-color: $accent;
+    color: $on-accent;
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    background-color: $badge;
+    color: $on-badge;
+    font-size: 12px;
+    font-weight: bold;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+}
+
+// ===== Ключевые кадры карточек =====
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}

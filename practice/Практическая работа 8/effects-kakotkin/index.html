@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Витрина эффектов</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="scss/cards.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Витрина эффектов</h1>
+    <button class="theme-btn" id="themeBtn" type="button">🌙 Тёмная тема</button>
+  </header>
+
+  <main class="container">
+    <section id="buttons">
+      <h2>Кнопки</h2>
+      <p class="lead">Шесть кнопок-ссылок с разными эффектами: наведите курсор, а последнюю зажмите.</p>
+      <div class="buttons">
+        <a class="btn btn-color" href="#buttons">Смена цвета</a>
+        <a class="btn btn-grow" href="#buttons">Увеличение</a>
+        <a class="btn btn-up" href="#buttons">Подъём с тенью</a>
+        <a class="btn btn-outline" href="#buttons">Контурная</a>
+        <a class="btn btn-arrow" href="#buttons">Поворот стрелки<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-press" href="#buttons">Нажатие</a>
+      </div>
+    </section>
+
+    <section id="cards">
+      <h2>Карточки</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="badge">NEW</span>
+          <span class="card-icon" aria-hidden="true">⇄</span>
+          <h3>Переходы</h3>
+          <p>Плавная смена цвета, размера и тени за заданное время.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon" aria-hidden="true">⟳</span>
+          <h3>Трансформации</h3>
+          <p>Сдвиг, масштаб и поворот без пересчёта соседних элементов.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon" aria-hidden="true">★</span>
+          <h3>Анимации</h3>
+          <p>Ключевые кадры, задержка и бесконечный повтор.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="animations">
+      <h2>Анимации</h2>
+      <div class="demos">
+        <div class="demo">
+          <div class="loader" aria-hidden="true"></div>
+          <p class="caption">Индикатор загрузки</p>
+        </div>
+        <div class="demo">
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="caption">Волна из трёх точек</p>
+        </div>
+        <div class="demo">
+          <p class="typing">Печатаю текст</p>
+          <p class="caption">Мигающий курсор</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Учебная практика · Какоткин Матвей · 2026</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>

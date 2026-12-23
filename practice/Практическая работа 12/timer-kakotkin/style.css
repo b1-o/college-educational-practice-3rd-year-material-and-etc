@@ -1,0 +1,217 @@
+/* ===== Цвета ===== */
+:root {
+  --bg: #eef2f7;          /* фон страницы */
+  --card: #ffffff;        /* карточка */
+  --text: #1f2937;        /* основной текст */
+  --muted: #5b6472;       /* подписи */
+  --border: #d1d5db;      /* рамки полей и кнопок */
+  --line: #e5e7eb;        /* разделители строк */
+  --accent: #2563eb;      /* кнопка «Старт» */
+  --accent-hover: #1d4ed8;
+  --on-accent: #ffffff;
+  --danger: #dc2626;      /* красное табло, кнопка «Сброс» */
+  --danger-hover: #b91c1c;
+  --error: #b91c1c;       /* сообщение об ошибке */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  width: 100%;
+  max-width: 980px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 28px;
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+/* ===== Карточки инструментов ===== */
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  padding: 24px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+/* ===== Табло ===== */
+.display {
+  margin: 0 0 16px;
+  padding: 14px 10px;
+  border-radius: 12px;
+  background: #f3f4f6;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* последние 10 секунд таймера */
+.display.danger {
+  color: var(--danger);
+  background: #fee2e2;
+}
+
+/* время вышло: табло мигает */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+.display.blink {
+  animation: blink 1s ease-in-out infinite;
+}
+
+/* ===== Кнопки ===== */
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--card);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+
+button.primary {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+button.danger {
+  border-color: #fecaca;
+  color: var(--danger);
+}
+button.danger:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--on-accent);
+  background: var(--danger-hover);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* ===== Поля таймера ===== */
+.fields {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.fields label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.fields input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+}
+.fields input:focus { border-color: var(--accent); }
+.fields input:disabled {
+  color: var(--muted);
+  background: #f3f4f6;
+}
+
+/* ===== Сообщение таймера ===== */
+.message {
+  min-height: 24px;
+  margin: 12px 0 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+.message.error { color: var(--error); }
+
+/* ===== Список кругов ===== */
+.laps {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.laps:empty::before {
+  content: "Кругов пока нет";
+  font-size: 14px;
+  color: var(--muted);
+}
+.laps li {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+.footer p { margin: 0; }
+
+/* ===== Узкие экраны ===== */
+@media (max-width: 760px) {
+  .tools { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 24px; }
+  .card { padding: 18px; }
+  .display { font-size: 40px; }
+  .buttons { flex-wrap: wrap; }
+  .buttons button { flex-basis: calc(50% - 4px); }
+}

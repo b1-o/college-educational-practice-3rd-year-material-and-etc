@@ -1,0 +1,132 @@
+/* Сброс: размеры считаются вместе с padding и border */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f2f6;
+  color: #2f3542;
+}
+
+/* Шапка прилипает к верху при прокрутке */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #2f3542;
+  color: white;
+  padding: 14px 30px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.catalog {
+  max-width: 1000px;
+  margin: 30px auto;           /* по центру */
+  padding: 0 15px;
+  text-align: center;
+}
+
+/* Карточка товара */
+.card {
+  position: relative;          /* якорь для значка и ленты */
+  display: inline-block;       /* карточки встают в строку */
+  vertical-align: top;
+  width: 280px;
+  margin: 10px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #dfe4ea;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;           /* обрезать, сохраняя пропорции */
+  border-radius: 8px;
+}
+.card-title {
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 15px 0 5px;
+  min-height: 48px;            /* одинаковая высота заголовков */
+}
+.card-desc {
+  color: #5f6b7a;
+  line-height: 1.4;
+  margin: 0;
+  min-height: 45px;            /* одинаковая высота описаний */
+}
+.card-price {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 12px 0 16px;
+}
+.card-price s {
+  color: #6b7684;
+  font-size: 16px;
+  font-weight: normal;
+}
+
+/* Кнопка: строчная ссылка стала блочной */
+.card-btn {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  background: #0b63c5;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.card-btn:hover {
+  background: #084a94;
+}
+
+/* Значок в правом верхнем углу карточки */
+.badge {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  padding: 4px 12px;
+  background: #ffa502;
+  color: #2f3542;
+  font-weight: bold;
+  border-radius: 20px;
+}
+.badge.sale {
+  background: #d63031;
+  color: white;
+}
+
+/* Лента «Хит продаж»: выходит за левый край карточки на 8 px */
+.ribbon {
+  position: absolute;
+  top: 15px;
+  left: -8px;
+  padding: 4px 12px;
+  background: #0b7a5c;
+  color: white;
+  font-weight: bold;
+  border-radius: 0 20px 20px 0;
+}
+
+/* Кнопка «Наверх» закреплена в углу окна */
+.to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  font-size: 24px;
+  background: #2f3542;
+  color: white;
+  text-decoration: none;
+  border-radius: 50%;          /* круг */
+}
