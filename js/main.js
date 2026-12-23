@@ -2,7 +2,7 @@
    Данные (WORKS, SKILLS, PRACTICE, REPO) описаны в works.js. */
 
 const LANGS = { html: "HTML", css: "CSS", js: "JavaScript" };
-const DEFAULT_WORK = 6;
+const DEFAULT_WORK = 7; // без фотографий: страница открывается быстрее
 
 const root = document.documentElement;
 const chart = document.querySelector("#chart");
